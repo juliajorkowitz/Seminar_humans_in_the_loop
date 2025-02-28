@@ -215,15 +215,15 @@ def main():
 
     project_name = args.project
 
-    wandb.init(project=project_name, entity='alceubissoto', save_code=True, settings=wandb.Settings(start_method="fork"))
+    wandb.init(project=project_name, entity='X', save_code=True, settings=wandb.Settings(start_method="fork"))
 
     config = wandb.config
     config.update(args)        
 
     # Load NIH data
 
-    root = "/storage/research/med_mlm/data/isic2024/train-image/image/"
-    csv_file = "/storage/research/med_mlm/data/isic2024/{}-split1.csv"
+    root = "/X/data/isic2024/train-image/image/"
+    csv_file = "/X/data/isic2024/{}-split1.csv"
     image_field = "isic_id"
     target_field = "target"
     bias_field = None

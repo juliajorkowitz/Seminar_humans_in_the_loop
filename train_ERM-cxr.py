@@ -189,7 +189,7 @@ def main():
 
     project_name = args.project
 
-    wandb.init(project=project_name, entity='alceubissoto', save_code=True, settings=wandb.Settings(start_method="fork"))
+    wandb.init(project=project_name, entity='X', save_code=True, settings=wandb.Settings(start_method="fork"))
 
     config = wandb.config
     config.update(args)        
