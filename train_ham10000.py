@@ -233,6 +233,10 @@ def main():
 
     # Load NIH data
 
+    
+    #HIER!!!!!!!
+
+
     #root = "/X/data/isic2024/train-image/image/"
     root = r"C:\Users\Asus\Documents\Uni\Seminar\data\test"
     csv_file = r"C:\Users\Asus\Documents\Uni\Seminar\data\skin\ISIC_2024_Training_GroundTruth.csv"
