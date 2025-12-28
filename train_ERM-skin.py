@@ -78,11 +78,13 @@ def extract_features(model, x):
 
 def train_epoch_ERM(model, optimizer, criterion, dl, device):
     model.train()
-
+    print(model, optimizer, criterion,dl, device)
     all_preds = []
     all_labels = []
     all_groups = []
     for iteration, ((x, y, g), name) in enumerate(dl, 0):
+        print(iteration)
+        print(len(dl))
         # --------------train------------
         optimizer.zero_grad()
         batch = x.to(device)
@@ -97,6 +99,7 @@ def train_epoch_ERM(model, optimizer, criterion, dl, device):
         all_preds += list(F.softmax(pred, dim=1).cpu().data.numpy())
         all_labels += list(label.cpu().data.numpy())
         all_groups += list(g.cpu().data.numpy())
+        print("bin durch")
 
     # Calculate multiclass AUC
     all_labels = np.array(all_labels)
@@ -222,13 +225,16 @@ def main():
 
     # Load NIH data
 
-    root = "/X/data/isic2024/train-image/image/"
-    csv_file = "/X/data/isic2024/{}-split1.csv"
+    #root = "/X/data/isic2024/train-image/image/"
+    root = r"C:\Users\Asus\Documents\Uni\Seminar\data\skin\ISIC_2024_Training_Input"
+    csv_file = r"C:\Users\Asus\Documents\Uni\Seminar\data\skin\ISIC_2024_Training_GroundTruth.csv"
+    #csv_file = "/X/data/isic2024/{}-split1.csv"
     image_field = "isic_id"
-    target_field = "target"
+    target_field = "malignant"
+    #target_field = "target"
     bias_field = None
 
-    # TODO: Check this. Maybe mimic susu's
+    # TODO: Check this. Maybe mimic susu's 
     transform = transforms.Compose([
         transforms.Resize((224, 224)),
         transforms.ToTensor(),
@@ -259,6 +265,8 @@ def main():
     results = {}
     best = 0
     for epoch in range(args.epochs):
+        print(args.epochs)
+        print("Im working")
         tr_preds, tr_labels, _ = train_epoch_ERM(model, optimizer, criterion, dl_tr, device)    
         acc_tr = balanced_accuracy_score(tr_labels, tr_preds.argmax(axis=1))
         auc_tr = roc_auc_score(tr_labels, tr_preds[:, 1])
@@ -268,8 +276,9 @@ def main():
         tr_group_accuracies['tr_auc'] = auc_tr
         tr_group_accuracies['tr_pauc'] = pauc_tr
         tr_group_accuracies['epoch'] = epoch
+        print("still alive")
         wandb.log(tr_group_accuracies, commit=True)
-
+        print("still working")
         val_preds, val_labels, _, _ = validate(model, dl_val, device)
         acc_val = balanced_accuracy_score(val_labels, val_preds.argmax(axis=1))
         auc_val = roc_auc_score(val_labels, val_preds[:, 1])

@@ -1,0 +1,53 @@
+diff --git a/train_ERM-skin.py b/train_ERM-skin.py
+index fd4688f..97396a7 100644
+--- a/train_ERM-skin.py
++++ b/train_ERM-skin.py
+@@ -78,7 +78,7 @@ def extract_features(model, x):
+ 
+ def train_epoch_ERM(model, optimizer, criterion, dl, device):
+     model.train()
+-
++    print(model, optimizer, criterion,dl, device)
+     all_preds = []
+     all_labels = []
+     all_groups = []
+@@ -222,13 +222,16 @@ def main():
+ 
+     # Load NIH data
+ 
+-    root = "/X/data/isic2024/train-image/image/"
+-    csv_file = "/X/data/isic2024/{}-split1.csv"
++    #root = "/X/data/isic2024/train-image/image/"
++    root = r"C:\Users\Asus\Documents\Uni\Seminar\data\skin\ISIC_2024_Training_Input"
++    csv_file = r"C:\Users\Asus\Documents\Uni\Seminar\data\skin\ISIC_2024_Training_GroundTruth.csv"
++    #csv_file = "/X/data/isic2024/{}-split1.csv"
+     image_field = "isic_id"
+-    target_field = "target"
++    target_field = "malignant"
++    #target_field = "target"
+     bias_field = None
+ 
+-    # TODO: Check this. Maybe mimic susu's
++    # TODO: Check this. Maybe mimic susu's 
+     transform = transforms.Compose([
+         transforms.Resize((224, 224)),
+         transforms.ToTensor(),
+@@ -259,6 +262,7 @@ def main():
+     results = {}
+     best = 0
+     for epoch in range(args.epochs):
++        print("Im working")
+         tr_preds, tr_labels, _ = train_epoch_ERM(model, optimizer, criterion, dl_tr, device)    
+         acc_tr = balanced_accuracy_score(tr_labels, tr_preds.argmax(axis=1))
+         auc_tr = roc_auc_score(tr_labels, tr_preds[:, 1])
+@@ -268,8 +272,9 @@ def main():
+         tr_group_accuracies['tr_auc'] = auc_tr
+         tr_group_accuracies['tr_pauc'] = pauc_tr
+         tr_group_accuracies['epoch'] = epoch
++        print("still alive")
+         wandb.log(tr_group_accuracies, commit=True)
+-
++        print("still working")
+         val_preds, val_labels, _, _ = validate(model, dl_val, device)
+         acc_val = balanced_accuracy_score(val_labels, val_preds.argmax(axis=1))
+         auc_val = roc_auc_score(val_labels, val_preds[:, 1])
